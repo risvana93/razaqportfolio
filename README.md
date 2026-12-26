@@ -1,6 +1,6 @@
 # Abdul Razaq Portfolio
 
-A vertical-scrolling photography and videography portfolio. Scroll from top to bottom through about, product, food, fashion, weddings, couples, film, and contact.
+A vertical-scrolling photography and videography portfolio. Scroll from top to bottom through about, product, food, fashion, couples, film, and contact.
 
 ## View locally
 
