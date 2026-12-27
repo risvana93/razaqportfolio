@@ -415,6 +415,31 @@ h3 {
   width: fit-content;
 }
 
+.cv-download {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 28px;
+  border: 1px solid var(--ink);
+  padding: 12px 18px;
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  width: fit-content;
+}
+
+.cv-download:hover,
+.cv-download:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cv-status {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 .contact-note {
   margin-top: 28px;
 }

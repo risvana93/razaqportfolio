@@ -46,6 +46,32 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
 });
 
+const cvPath = "assets/cv/abdul-razaq-cv.pdf";
+const cvLinks = document.querySelectorAll("[data-cv]");
+const cvStatus = document.querySelector(".cv-status");
+
+async function cvIsReady() {
+  try {
+    const response = await fetch(cvPath, { method: "HEAD" });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+cvIsReady().then((ready) => {
+  if (ready) return;
+
+  if (cvStatus) cvStatus.hidden = false;
+
+  cvLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+});
+
 document.querySelectorAll("video").forEach((video) => {
   video.addEventListener("play", () => {
     document.querySelectorAll("video").forEach((other) => {
