@@ -105,16 +105,17 @@ button {
 
 .brand {
   display: inline-flex;
-  width: 64px;
-  height: 64px;
+  width: clamp(52px, 7vw, 72px);
+  height: clamp(52px, 7vw, 72px);
+  flex: none;
   text-decoration: none;
   color: inherit;
 }
 
 .logo {
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 100%;
+  height: 100%;
   overflow: visible;
   fill: currentColor;
   animation: spin 40s linear infinite;
@@ -123,15 +124,14 @@ button {
 .logo text {
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: 18px;
   text-anchor: middle;
   dominant-baseline: central;
 }
 
 .nav.solid .brand,
 .nav.solid .logo {
-  width: 44px;
-  height: 44px;
+  width: clamp(44px, 5vw, 52px);
+  height: clamp(44px, 5vw, 52px);
 }
 
 @keyframes spin {
@@ -188,7 +188,7 @@ button {
 .hero {
   position: relative;
   height: 100svh;
-  min-height: 520px;
+  min-height: 100svh;
   overflow: hidden;
   background: #000;
   isolation: isolate;
@@ -289,8 +289,9 @@ button {
 
 .roles {
   margin: 18px 0 0;
-  font-size: 14px;
-  letter-spacing: 0.14em;
+  max-width: 100%;
+  font-size: clamp(11px, 1.5vw, 14px);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.85;
 }
@@ -348,7 +349,7 @@ button {
 .film,
 .about,
 .contact {
-  scroll-margin-top: 0;
+  scroll-margin-top: 92px;
 }
 
 .work,
@@ -499,8 +500,8 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
-  padding: 0 20px 20px;
+  gap: 12px;
+  padding: 0 clamp(12px, 2vw, 20px) clamp(12px, 2vw, 20px);
 }
 
 .cap .a {
@@ -532,6 +533,7 @@ h2 {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-align: right;
   color: rgba(242, 242, 242, 0.75);
 }
 
@@ -981,16 +983,86 @@ h2 {
   }
 }
 
+@media (max-width: 720px) {
+  .hero h1 {
+    font-size: clamp(40px, 16vw, 84px);
+  }
+
+  .slate dd {
+    font-size: clamp(18px, 4.8vw, 26px);
+    overflow-wrap: break-word;
+  }
+
+  .player {
+    padding: 16px;
+  }
+
+  .player-bar {
+    gap: 12px;
+  }
+
+  .player video {
+    max-height: 68vh;
+  }
+}
+
 @media (max-width: 480px) {
   .wrap {
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
 
+  .nav-inner {
+    padding-block: 14px;
+  }
+
   .brand,
   .logo {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .roles {
+    letter-spacing: 0.08em;
+  }
+
+  .card {
+    margin-inline: 12px;
+  }
+
+  .portrait,
+  .portrait img {
+    max-width: 100%;
+  }
+
+  .row .v {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .slate {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+}
+
+@media (max-height: 640px) {
+  .hero h1 {
+    font-size: clamp(36px, 11vh, 84px);
+  }
+
+  .roles {
+    margin-top: 10px;
+  }
+
+  .hud-inner {
+    gap: 12px;
+    padding-block: 0 16px;
+  }
+
+  .meta {
+    gap: 8px;
   }
 }
 
