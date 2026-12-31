@@ -1,6 +1,6 @@
 # Abdul Razaq Portfolio
 
-A vertical-scrolling photography and videography portfolio. Scroll from the showreel through work, about, and contact. Films open from the work cards. Photos play in the carousel before contact.
+A vertical-scrolling portfolio for photographer, videographer, and editor Abdul Razaq, based in India and the UAE. Scroll from the showreel through work, about, and contact. Films open from the work cards. Photos play in the carousel before contact.
 
 ## View locally
 

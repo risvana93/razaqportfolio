@@ -104,12 +104,40 @@ button {
 }
 
 .brand {
+  display: inline-flex;
+  width: 64px;
+  height: 64px;
   text-decoration: none;
+  color: inherit;
+}
+
+.logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+  fill: currentColor;
+  animation: spin 40s linear infinite;
+}
+
+.logo text {
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: 22px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 18px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.nav.solid .brand,
+.nav.solid .logo {
+  width: 44px;
+  height: 44px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .site-nav {
@@ -138,10 +166,13 @@ button {
   border-bottom-color: var(--accent);
 }
 
-.nav:not(.solid) .brand,
 .nav:not(.solid) .site-nav a,
 .nav:not(.solid) .nav-toggle {
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.75);
+}
+
+.nav:not(.solid) .logo {
+  filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.8));
 }
 
 .nav-toggle {
@@ -956,8 +987,10 @@ h2 {
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
 
-  .brand {
-    font-size: 18px;
+  .brand,
+  .logo {
+    width: 48px;
+    height: 48px;
   }
 }
 
@@ -984,6 +1017,10 @@ h2 {
   .gallery img,
   .stack img {
     transition: none;
+  }
+
+  .logo {
+    animation: none;
   }
 
   .card {
