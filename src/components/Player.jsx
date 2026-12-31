@@ -35,7 +35,7 @@ export default function Player({ film, onClose }) {
 
   return (
     <div
-      className="player"
+      className={`player${film.portrait ? " vertical" : ""}`}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

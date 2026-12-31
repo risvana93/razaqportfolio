@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import { films } from "../data.js";
+import { films, photos } from "../data.js";
 
-export default function Work({ playerOpen, onOpen }) {
+export default function Work({ playerOpen, onOpen, onOpenPhoto }) {
   const galleryRef = useRef(null);
 
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function Work({ playerOpen, onOpen }) {
         {films.map((film) => (
           <a
             key={film.id}
-            className="card"
+            className={`card${film.portrait ? " vertical" : ""}`}
             href={film.video}
             onClick={(event) => {
               event.preventDefault();
@@ -113,6 +113,28 @@ export default function Work({ playerOpen, onOpen }) {
                 <span className="t">{film.title}</span>
               </div>
               <span className="c">{film.category}</span>
+            </div>
+          </a>
+        ))}
+        {photos.map((photo) => (
+          <a
+            key={photo.id}
+            className="card photo"
+            href={photo.src}
+            onClick={(event) => {
+              event.preventDefault();
+              onOpenPhoto(photo);
+            }}
+          >
+            <div className="thumb">
+              <img src={photo.src} alt={photo.alt} />
+            </div>
+            <div className="cap">
+              <div className="who">
+                <span className="a">{photo.number} / Photo</span>
+                <span className="t">{photo.title}</span>
+              </div>
+              <span className="c">{photo.category}</span>
             </div>
           </a>
         ))}

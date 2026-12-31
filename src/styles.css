@@ -447,11 +447,28 @@ h2 {
   transform-origin: 50% 50%;
 }
 
+.card.photo,
+.card.vertical {
+  width: min(520px, 72vw);
+}
+
 .thumb {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--surface);
+}
+
+.card.photo .thumb {
+  aspect-ratio: 2 / 3;
+}
+
+.card.vertical .thumb {
+  aspect-ratio: 9 / 16;
+}
+
+.card.photo .thumb img {
+  object-position: center center;
 }
 
 .thumb img,
@@ -911,6 +928,18 @@ h2 {
   background: #000;
 }
 
+.player.vertical .player-box {
+  width: min(420px, 100%);
+}
+
+.player.vertical video {
+  width: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -960,7 +989,9 @@ h2 {
     text-align: left;
   }
 
-  .card {
+  .card,
+  .card.photo,
+  .card.vertical {
     width: auto;
     margin-inline: 16px;
   }
@@ -1001,7 +1032,8 @@ h2 {
     gap: 12px;
   }
 
-  .player video {
+  .player video,
+  .player.vertical video {
     max-height: 68vh;
   }
 }
