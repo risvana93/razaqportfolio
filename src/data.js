@@ -1,7 +1,17 @@
 export const films = [
   {
-    id: "dirt-bike",
+    id: "cat-t",
     number: "01",
+    title: "Cat T Reel",
+    category: "Car film",
+    playerTitle: "Cat T Reel — Car film",
+    video: "/assets/video/cat-t-reel.mp4",
+    still: "/assets/work/cat-t-reel-still.jpg",
+    alt: "Still from the Cat T car reel",
+  },
+  {
+    id: "dirt-bike",
+    number: "02",
     title: "Dirt Bike",
     category: "Action film",
     playerTitle: "Dirt Bike — Action film",
@@ -11,7 +21,7 @@ export const films = [
   },
   {
     id: "mihas",
-    number: "02",
+    number: "03",
     title: "Mihas Reel",
     category: "Travel film",
     playerTitle: "Mihas — Cinematic travel film",
@@ -21,7 +31,7 @@ export const films = [
   },
   {
     id: "shahala",
-    number: "03",
+    number: "04",
     title: "Shahala",
     category: "Bride to be",
     playerTitle: "Shahala — Bride to be",
@@ -31,7 +41,7 @@ export const films = [
   },
   {
     id: "rohith",
-    number: "04",
+    number: "05",
     title: "Rohith",
     category: "Pre-wedding film",
     playerTitle: "Rohith — Pre-wedding film",
@@ -39,33 +49,19 @@ export const films = [
     still: "/assets/work/rohith-still.jpg",
     alt: "Still from the Rohith pre-wedding film",
   },
-  {
-    id: "cat-t",
-    number: "05",
-    title: "Cat T Reel",
-    category: "Car film",
-    playerTitle: "Cat T Reel — Car film",
-    video: "/assets/video/cat-t-reel.mp4",
-    still: "/assets/work/cat-t-reel-still.jpg",
-    alt: "Still from the Cat T car reel",
-  },
 ];
 
 export const marqueeLeft = [
   { src: "/assets/work/work-02.jpg", alt: "Fashion portrait against a wooden wall" },
   { src: "/assets/images/food-makani-06.jpg", alt: "Sauce poured over a plated dish" },
-  { src: "/assets/work/work-17.jpg", alt: "Couple embracing in a golden field" },
   { src: "/assets/images/product-lipstick-1.jpg", alt: "Rose Berry matte lipstick set" },
   { src: "/assets/work/work-04.jpg", alt: "Studio fashion portrait" },
-  { src: "/assets/work/work-21.jpg", alt: "Couple dancing in backlight" },
 ];
 
 export const marqueeRight = [
   { src: "/assets/images/product-concealer-1.jpg", alt: "Rose Berry concealer palettes" },
-  { src: "/assets/work/work-18.jpg", alt: "Couple portraits in tall grass" },
   { src: "/assets/images/food-makani-04.jpg", alt: "City Makani neon sign" },
   { src: "/assets/work/work-03.jpg", alt: "Fashion study in profile" },
-  { src: "/assets/work/work-23.jpg", alt: "Couple portraits by a lake" },
   { src: "/assets/images/food-makani-03.jpg", alt: "Kebab platter beside curry" },
 ];
 
