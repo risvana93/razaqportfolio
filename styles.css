@@ -232,6 +232,7 @@ h3 {
   width: 100%;
   height: 640px;
   object-fit: cover;
+  object-position: center 28%;
 }
 
 .about-copy h2 {
@@ -535,6 +536,10 @@ h3 {
   .about-photo img {
     height: auto;
     max-height: none;
+  }
+
+  .about-photo {
+    width: min(100%, 420px);
   }
 
   .gallery-food .wide,
