@@ -13,7 +13,7 @@ year.textContent = new Date().getFullYear();
 window.addEventListener("scroll", () => {
   header.classList.toggle("solid", window.scrollY > window.innerHeight * 0.6);
 
-  const sections = ["work", "film", "about", "contact"];
+  const sections = ["work", "about", "contact"];
   let current = "";
   sections.forEach((id) => {
     const section = document.getElementById(id);
