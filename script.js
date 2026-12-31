@@ -3,6 +3,9 @@ const nav = document.querySelector(".site-nav");
 const toggle = document.querySelector(".nav-toggle");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = lightbox.querySelector("img");
+const player = document.querySelector("#player");
+const playerVideo = document.querySelector("#player-video");
+const playerTitle = document.querySelector("#player-title");
 const year = document.querySelector("#year");
 const reel = document.querySelector("#reel");
 const timecode = document.querySelector("#tc");
@@ -47,6 +50,11 @@ document.querySelectorAll(".filters button").forEach((button) => {
     });
     document.querySelectorAll("[data-cat]").forEach((item) => {
       item.hidden = filter !== "all" && item.dataset.cat !== filter;
+      const preview = item.querySelector("video.pv");
+      if (preview && item.hidden) {
+        preview.pause();
+        preview.classList.remove("on");
+      }
     });
   });
 });
@@ -70,9 +78,62 @@ lightbox.addEventListener("click", (event) => {
   if (event.target !== lightboxImage) closeLightbox();
 });
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+function closePlayer() {
+  player.hidden = true;
+  playerVideo.pause();
+  playerVideo.removeAttribute("src");
+  playerVideo.load();
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".card[data-video]").forEach((card) => {
+  card.addEventListener("click", (event) => {
+    event.preventDefault();
+    document.querySelectorAll("video.pv").forEach((preview) => {
+      preview.pause();
+      preview.classList.remove("on");
+    });
+    if (reel) reel.pause();
+    playerTitle.textContent = card.dataset.title;
+    playerVideo.src = card.dataset.video;
+    player.hidden = false;
+    document.body.style.overflow = "hidden";
+    const play = playerVideo.play();
+    if (play) play.catch(() => {});
+  });
 });
+
+player.querySelector(".player-close").addEventListener("click", closePlayer);
+player.addEventListener("click", (event) => {
+  if (event.target === player) closePlayer();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (!lightbox.hidden) closeLightbox();
+  if (!player.hidden) closePlayer();
+});
+
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const previewObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const preview = entry.target.querySelector("video.pv");
+        if (!preview || entry.target.hidden || !player.hidden) return;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          preview.preload = "auto";
+          const play = preview.play();
+          if (play) play.then(() => preview.classList.add("on"), () => {});
+        } else {
+          preview.pause();
+          preview.classList.remove("on");
+        }
+      });
+    },
+    { threshold: [0, 0.5] }
+  );
+  document.querySelectorAll(".card[data-video]").forEach((card) => previewObserver.observe(card));
+}
 
 document.querySelectorAll(".copy").forEach((button) => {
   button.addEventListener("click", async () => {
@@ -207,7 +268,7 @@ if (!reduceMotion) {
 }
 
 document.querySelectorAll("video").forEach((video) => {
-  if (video === reel) return;
+  if (video === reel || video.classList.contains("pv")) return;
   video.addEventListener("play", () => {
     document.querySelectorAll("video").forEach((other) => {
       if (other !== video) other.pause();

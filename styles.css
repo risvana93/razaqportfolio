@@ -422,7 +422,8 @@ h2 {
   background: var(--surface);
 }
 
-.thumb img {
+.thumb img,
+.thumb video.pv {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -430,7 +431,16 @@ h2 {
   object-fit: cover;
   filter: grayscale(1) contrast(1.06);
   transform: translateY(var(--py, 0px)) scale(1.12);
-  transition: transform 0.8s ease, filter 0.5s ease;
+  transition: transform 0.8s ease, filter 0.5s ease, opacity 0.6s ease;
+}
+
+.thumb video.pv {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.thumb video.pv.on {
+  opacity: 1;
 }
 
 .thumb::after {
@@ -442,7 +452,9 @@ h2 {
 }
 
 .card:hover .thumb img,
-.card:focus-visible .thumb img {
+.card:focus-visible .thumb img,
+.card:hover .thumb video.pv,
+.card:focus-visible .thumb video.pv {
   filter: none;
   transform: translateY(var(--py, 0px)) scale(1.15);
 }
@@ -570,38 +582,6 @@ h2 {
 
 .stack img {
   height: auto;
-}
-
-.film-list {
-  display: grid;
-  gap: clamp(28px, 8vh, 80px);
-  padding: clamp(40px, 8vh, 88px) 0 24px;
-}
-
-.film-card {
-  width: min(1180px, 72vw);
-  margin: 0 auto;
-}
-
-.film-card video {
-  width: 100%;
-  height: auto;
-  background: #000;
-}
-
-.film-card figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 14px;
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.film-card small {
-  color: var(--muted);
 }
 
 .about-grid {
@@ -847,10 +827,8 @@ h2 {
   object-fit: contain;
 }
 
-.lightbox-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
+.lightbox-close,
+.player-close {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: none;
@@ -859,6 +837,45 @@ h2 {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+.player {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(5, 5, 5, 0.92);
+}
+
+.player-box {
+  width: min(1200px, 100%);
+}
+
+.player-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 12px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.player video {
+  width: 100%;
+  max-height: 78vh;
+  background: #000;
 }
 
 @keyframes marquee {
@@ -910,8 +927,7 @@ h2 {
     text-align: left;
   }
 
-  .card,
-  .film-card {
+  .card {
     width: auto;
     margin-inline: 16px;
   }
@@ -975,7 +991,8 @@ h2 {
     opacity: 1;
   }
 
-  .thumb img {
+  .thumb img,
+  .thumb video.pv {
     transform: scale(1.12);
   }
 }

@@ -75,6 +75,7 @@
             <button type="button" data-filter="food" aria-pressed="false">Food</button>
             <button type="button" data-filter="fashion" aria-pressed="false">Fashion</button>
             <button type="button" data-filter="couples" aria-pressed="false">Couples</button>
+            <button type="button" data-filter="film" aria-pressed="false">Film</button>
           </div>
         </div>
 
@@ -125,6 +126,51 @@
                 <span class="t">Pre-Wedding</span>
               </div>
               <span class="c">Stills</span>
+            </div>
+          </a>
+          <a class="card" href="assets/video/mihas-reel.mp4" data-cat="film" data-video="assets/video/mihas-reel.mp4" data-title="Mihas — Cinematic travel film">
+            <div class="thumb">
+              <img src="assets/work/mihas-still.jpg" alt="Still from the Mihas travel film" />
+              <video class="pv" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="assets/video/mihas-reel.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap">
+              <div class="who">
+                <span class="a">05 / Film</span>
+                <span class="t">Mihas Reel</span>
+              </div>
+              <span class="c">Travel film</span>
+            </div>
+          </a>
+          <a class="card" href="assets/video/shahala-bride-to-be.mp4" data-cat="film" data-video="assets/video/shahala-bride-to-be.mp4" data-title="Shahala — Bride to be">
+            <div class="thumb">
+              <img src="assets/work/shahala-still.jpg" alt="Still from the Shahala film" />
+              <video class="pv" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="assets/video/shahala-bride-to-be.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap">
+              <div class="who">
+                <span class="a">06 / Film</span>
+                <span class="t">Shahala</span>
+              </div>
+              <span class="c">Bride to be</span>
+            </div>
+          </a>
+          <a class="card" href="assets/video/rohith-pre-wed.mp4" data-cat="film" data-video="assets/video/rohith-pre-wed.mp4" data-title="Rohith — Pre-wedding film">
+            <div class="thumb">
+              <img src="assets/work/rohith-still.jpg" alt="Still from the Rohith pre-wedding film" />
+              <video class="pv" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="assets/video/rohith-pre-wed.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="cap">
+              <div class="who">
+                <span class="a">07 / Film</span>
+                <span class="t">Rohith</span>
+              </div>
+              <span class="c">Pre-wedding film</span>
             </div>
           </a>
         </div>
@@ -201,42 +247,6 @@
             <img src="assets/work/work-25.jpg" alt="Lakeside landscape and couple resting in grass" />
           </div>
         </article>
-      </section>
-
-      <section class="film" id="film">
-        <div class="wrap">
-          <p class="eyebrow">Motion</p>
-          <h2>Films<br />& reels.</h2>
-        </div>
-        <div class="film-list">
-          <figure class="film-card">
-            <video controls playsinline preload="metadata" poster="assets/work/mihas-still.jpg">
-              <source src="assets/video/mihas-reel.mp4" type="video/mp4" />
-            </video>
-            <figcaption>
-              <span>Mihas Reel</span>
-              <small>Cinematic travel film</small>
-            </figcaption>
-          </figure>
-          <figure class="film-card">
-            <video controls playsinline preload="metadata" poster="assets/work/shahala-still.jpg">
-              <source src="assets/video/shahala-bride-to-be.mp4" type="video/mp4" />
-            </video>
-            <figcaption>
-              <span>Shahala</span>
-              <small>Bride to be</small>
-            </figcaption>
-          </figure>
-          <figure class="film-card">
-            <video controls playsinline preload="metadata">
-              <source src="assets/video/rohith-pre-wed.mp4" type="video/mp4" />
-            </video>
-            <figcaption>
-              <span>Rohith</span>
-              <small>Pre-wedding film</small>
-            </figcaption>
-          </figure>
-        </div>
       </section>
 
       <section class="about" id="about">
@@ -371,6 +381,16 @@
     <div class="lightbox" id="lightbox" hidden>
       <button class="lightbox-close" type="button" aria-label="Close image">Close</button>
       <img alt="" />
+    </div>
+
+    <div class="player" id="player" hidden>
+      <div class="player-box">
+        <div class="player-bar">
+          <span id="player-title"></span>
+          <button class="player-close" type="button">Close</button>
+        </div>
+        <video id="player-video" controls playsinline></video>
+      </div>
     </div>
 
     <script src="script.js"></script>
