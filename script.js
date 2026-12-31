@@ -1,8 +1,6 @@
 const header = document.querySelector(".nav");
 const nav = document.querySelector(".site-nav");
 const toggle = document.querySelector(".nav-toggle");
-const lightbox = document.querySelector("#lightbox");
-const lightboxImage = lightbox.querySelector("img");
 const player = document.querySelector("#player");
 const playerVideo = document.querySelector("#player-video");
 const playerTitle = document.querySelector("#player-title");
@@ -42,42 +40,6 @@ nav.querySelectorAll("a").forEach((link) => {
   });
 });
 
-document.querySelectorAll(".filters button").forEach((button) => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    document.querySelectorAll(".filters button").forEach((other) => {
-      other.setAttribute("aria-pressed", String(other === button));
-    });
-    document.querySelectorAll("[data-cat]").forEach((item) => {
-      item.hidden = filter !== "all" && item.dataset.cat !== filter;
-      const preview = item.querySelector("video.pv");
-      if (preview && item.hidden) {
-        preview.pause();
-        preview.classList.remove("on");
-      }
-    });
-  });
-});
-
-document.querySelectorAll(".gallery img, .stack img").forEach((image) => {
-  image.addEventListener("click", () => {
-    lightbox.hidden = false;
-    lightboxImage.src = image.src;
-    lightboxImage.alt = image.alt;
-    document.body.style.overflow = "hidden";
-  });
-});
-
-function closeLightbox() {
-  lightbox.hidden = true;
-  lightboxImage.src = "";
-  document.body.style.overflow = "";
-}
-
-lightbox.addEventListener("click", (event) => {
-  if (event.target !== lightboxImage) closeLightbox();
-});
-
 function closePlayer() {
   player.hidden = true;
   playerVideo.pause();
@@ -110,7 +72,6 @@ player.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
-  if (!lightbox.hidden) closeLightbox();
   if (!player.hidden) closePlayer();
 });
 
@@ -261,9 +222,6 @@ if (!reduceMotion) {
   };
   window.addEventListener("scroll", requestFocus, { passive: true });
   window.addEventListener("resize", requestFocus);
-  document.querySelectorAll(".filters button").forEach((button) => {
-    button.addEventListener("click", () => setTimeout(requestFocus, 30));
-  });
   requestFocus();
 }
 
