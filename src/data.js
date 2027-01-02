@@ -176,7 +176,6 @@ export const marqueeLeft = [
   { src: "/assets/work/work-02.jpg", alt: "Fashion portrait against a wooden wall" },
   { src: "/assets/images/food-makani-06.jpg", alt: "Sauce poured over a plated dish" },
   { src: "/assets/images/product-lipstick-1.jpg", alt: "Rose Berry matte lipstick set" },
-  { src: "/assets/work/work-04.jpg", alt: "Studio fashion portrait" },
 ];
 
 export const marqueeRight = [
