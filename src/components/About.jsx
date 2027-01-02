@@ -30,18 +30,18 @@ export default function About() {
           <div className="about-text">
             <p className="eyebrow">About</p>
             <h2 className="about-title">
-              India & UAE,
+              UAE-based
               <br />
-              behind the lens.
+              Indian videographer.
             </h2>
             <p className="bio">
-              Hello, I’m Abdul Razaq, a photographer, videographer, and editor based in India and the UAE.
-              I capture the essence of life through stills and motion, with a focus on{" "}
-              <em>fashion, food, product, and events</em>.
+              I’m an Indian videographer and photographer based in the UAE, with a creative background
+              built across both India and the UAE. I work across all types of video and photography,
+              bringing a cinematic style and close attention to light, movement and detail.
             </p>
             <p className="bio">
-              I previously contributed to Catseye Film Production Company, where I sharpened my craft in
-              film production. I work with Adobe Premiere Pro, Final Cut, Photoshop, and Lightroom.
+              Visual storytelling is what I love. I take the time to understand what you have in mind,
+              and I bring that care to every project, big or small.
             </p>
             <p className="does">
               <span>Fashion</span>

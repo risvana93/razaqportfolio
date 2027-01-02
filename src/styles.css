@@ -8,7 +8,7 @@
   --f-display: "Archivo", "Arial Black", "Helvetica Neue", sans-serif;
   --f-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --header: 84px;
+  --header: 92px;
   color-scheme: dark;
 }
 
@@ -105,8 +105,8 @@ button {
 
 .brand {
   display: inline-flex;
-  width: clamp(52px, 7vw, 72px);
-  height: clamp(52px, 7vw, 72px);
+  width: clamp(60px, 8vw, 84px);
+  height: clamp(60px, 8vw, 84px);
   flex: none;
   text-decoration: none;
   color: inherit;
@@ -130,8 +130,8 @@ button {
 
 .nav.solid .brand,
 .nav.solid .logo {
-  width: clamp(44px, 5vw, 52px);
-  height: clamp(44px, 5vw, 52px);
+  width: clamp(50px, 5.6vw, 60px);
+  height: clamp(50px, 5.6vw, 60px);
 }
 
 @keyframes spin {
@@ -673,7 +673,7 @@ h2 {
 
 .bio {
   margin: 28px 0 0;
-  max-width: 34ch;
+  max-width: 46ch;
   font-size: clamp(19px, 2vw, 24px);
   line-height: 1.45;
 }
@@ -1050,8 +1050,8 @@ h2 {
 
   .brand,
   .logo {
-    width: 52px;
-    height: 52px;
+    width: 60px;
+    height: 60px;
   }
 
   .roles {
