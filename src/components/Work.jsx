@@ -89,7 +89,7 @@ export default function Work({ playerOpen, onOpen }) {
             key={film.id}
             className={`card${film.portrait ? " vertical" : ""}`}
             href={film.video}
-            aria-label={film.title ? `Play ${film.title}` : `Play film ${film.number}`}
+            aria-label={`Play film ${film.number}`}
             onClick={(event) => {
               event.preventDefault();
               onOpen(film);
@@ -104,7 +104,6 @@ export default function Work({ playerOpen, onOpen }) {
             <div className="cap">
               <div className="who">
                 <span className="a">{film.number} / Film</span>
-                {film.title ? <span className="t">{film.title}</span> : null}
               </div>
             </div>
           </a>
