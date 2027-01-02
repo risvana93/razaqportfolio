@@ -5,9 +5,9 @@
   --muted: #8c8c8c;
   --line: #262626;
   --accent: #ff1f1f;
-  --f-display: "Archivo", "Arial Black", "Helvetica Neue", sans-serif;
-  --f-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --header: 92px;
   color-scheme: dark;
 }
@@ -27,6 +27,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--f-body);
+  font-stretch: 100%;
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -390,12 +391,11 @@ h2 {
 }
 
 .work-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 24px;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
+}
+
+.work-head .eyebrow {
+  margin-bottom: 0;
 }
 
 .filters {
@@ -771,11 +771,30 @@ h2 {
   background: var(--surface);
 }
 
+.marquee-row:hover .marquee-track,
+.marquee-row:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-open {
+  display: block;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .marquee-track img {
   height: 100%;
   width: auto;
   max-width: none;
   filter: grayscale(1);
+}
+
+.marquee-open:hover img,
+.marquee-open:focus-visible img {
+  filter: none;
 }
 
 .contact-list {
@@ -831,7 +850,6 @@ h2 {
   border-color: var(--muted);
 }
 
-.cv-status,
 .contact-note {
   margin: 18px 0 0;
   color: var(--muted);

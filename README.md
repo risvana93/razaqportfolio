@@ -1,6 +1,6 @@
 # Abdul Razaq Portfolio
 
-A React portfolio for photographer, videographer, and editor Abdul Razaq, based in India and the UAE. Scroll from the showreel through work, about, and contact. Work includes the Cat T reel, the dirt bike film, Rohith, a runway fashion film, Triphop, Woods, BMW, Dirt Ride, Cattle Race, Open Air, Fire Ritual, and seven runway fashion photos. Films open from the work cards. Photos open in a lightbox. Other stills play in the carousel before contact.
+A React portfolio for photographer, videographer, and editor Abdul Razaq, based in India and the UAE. Scroll from the showreel through work, about, and contact. Work includes the Cat T reel, the dirt bike film, a runway fashion film, BMW, Dirt Ride, Cattle Race, Open Air, Fire Ritual, one more film, Woods, and Triphop. Films open from the work cards. Runway photos and other stills play in the carousel before contact, and each carousel photo opens on its own in a lightbox.
 
 ## View locally
 
@@ -19,4 +19,4 @@ Then open the local URL shown in the terminal.
 pnpm run build
 ```
 
-The built site is written to `dist`. Photos, videos, and the CV live in `public/assets`.
+The built site is written to `dist`. Photos and videos live in `public/assets`.

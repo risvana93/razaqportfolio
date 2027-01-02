@@ -24,8 +24,8 @@ export default function App() {
       <Header />
       <main>
         <Hero reelRef={reelRef} playerOpen={overlayOpen} />
-        <Work playerOpen={overlayOpen} onOpen={setFilm} onOpenPhoto={setPhoto} />
-        <About />
+        <Work playerOpen={overlayOpen} onOpen={setFilm} />
+        <About onOpenPhoto={setPhoto} />
         <Contact />
       </main>
       <Footer />

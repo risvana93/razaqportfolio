@@ -1,17 +1,21 @@
 import { marqueeLeft, marqueeRight } from "../data.js";
 
-function MarqueeRow({ items, direction }) {
+function MarqueeRow({ items, direction, onOpenPhoto }) {
   return (
     <div className={`marquee-row ${direction}`}>
       <div className="marquee-track">
         {items.map((item) => (
           <figure key={`${direction}-${item.src}`}>
-            <img src={item.src} alt={item.alt} />
+            <button type="button" className="marquee-open" onClick={() => onOpenPhoto(item)} aria-label={`Open photo: ${item.alt}`}>
+              <img src={item.src} alt={item.alt} />
+            </button>
           </figure>
         ))}
         {items.map((item) => (
           <figure key={`${direction}-dup-${item.src}`} aria-hidden="true">
-            <img src={item.src} alt="" />
+            <button type="button" className="marquee-open" tabIndex={-1} onClick={() => onOpenPhoto(item)}>
+              <img src={item.src} alt="" />
+            </button>
           </figure>
         ))}
       </div>
@@ -19,7 +23,7 @@ function MarqueeRow({ items, direction }) {
   );
 }
 
-export default function About() {
+export default function About({ onOpenPhoto }) {
   return (
     <section className="about" id="about">
       <div className="wrap">
@@ -79,8 +83,8 @@ export default function About() {
           <p className="eyebrow">On set</p>
         </div>
         <div className="marquee">
-          <MarqueeRow items={marqueeLeft} direction="to-left" />
-          <MarqueeRow items={marqueeRight} direction="to-right" />
+          <MarqueeRow items={marqueeLeft} direction="to-left" onOpenPhoto={onOpenPhoto} />
+          <MarqueeRow items={marqueeRight} direction="to-right" onOpenPhoto={onOpenPhoto} />
         </div>
       </section>
     </section>

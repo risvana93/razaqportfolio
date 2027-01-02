@@ -103,7 +103,7 @@ export default function Hero({ reelRef, playerOpen }) {
               Abdul<span>Razaq</span>
             </h1>
             <p className="roles">
-              Photographer <b>/</b> Videographer <b>/</b> Editor
+              Videographer <b>/</b> Photographer <b>/</b> Editor
             </p>
           </div>
           <div className="meta">

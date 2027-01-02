@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import { films, photos } from "../data.js";
+import { films } from "../data.js";
 
-export default function Work({ playerOpen, onOpen, onOpenPhoto }) {
+export default function Work({ playerOpen, onOpen }) {
   const galleryRef = useRef(null);
 
   useEffect(() => {
@@ -80,14 +80,7 @@ export default function Work({ playerOpen, onOpen, onOpenPhoto }) {
   return (
     <section className="work" id="work">
       <div className="wrap work-head">
-        <div>
-          <p className="eyebrow">Work</p>
-          <h2>
-            Selected
-            <br />
-            frames.
-          </h2>
-        </div>
+        <p className="eyebrow">Work</p>
       </div>
 
       <div className="index-gallery" ref={galleryRef}>
@@ -96,6 +89,7 @@ export default function Work({ playerOpen, onOpen, onOpenPhoto }) {
             key={film.id}
             className={`card${film.portrait ? " vertical" : ""}`}
             href={film.video}
+            aria-label={film.title ? `Play ${film.title}` : `Play film ${film.number}`}
             onClick={(event) => {
               event.preventDefault();
               onOpen(film);
@@ -110,31 +104,8 @@ export default function Work({ playerOpen, onOpen, onOpenPhoto }) {
             <div className="cap">
               <div className="who">
                 <span className="a">{film.number} / Film</span>
-                <span className="t">{film.title}</span>
+                {film.title ? <span className="t">{film.title}</span> : null}
               </div>
-              <span className="c">{film.category}</span>
-            </div>
-          </a>
-        ))}
-        {photos.map((photo) => (
-          <a
-            key={photo.id}
-            className="card photo"
-            href={photo.src}
-            onClick={(event) => {
-              event.preventDefault();
-              onOpenPhoto(photo);
-            }}
-          >
-            <div className="thumb">
-              <img src={photo.src} alt={photo.alt} />
-            </div>
-            <div className="cap">
-              <div className="who">
-                <span className="a">{photo.number} / Photo</span>
-                <span className="t">{photo.title}</span>
-              </div>
-              <span className="c">{photo.category}</span>
             </div>
           </a>
         ))}
